@@ -1,0 +1,8 @@
+client/node_modules
+src/node_modules
+
+client/dist
+src/dist
+package-lock.json
+
+node_modules

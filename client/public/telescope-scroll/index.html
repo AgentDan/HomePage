@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cinematic layered zoom scroll — Telescope-style</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!--
+      ScrollSmoother requires a wrapper + inner content id pair.
+      Plugin scrolls #smooth-content inside #smooth-wrapper for buttery motion.
+    -->
+    <div id="smooth-wrapper">
+      <div id="smooth-content">
+        <!-- HERO: pinned while ScrollTrigger scrubs zoom on layers -->
+        <section class="hero" aria-label="Hero depth zoom">
+          <div class="hero__perspective">
+            <!--
+              Layer system (back → front):
+              - data-speed: used by ScrollSmoother.effects for parallax drift (depth feel).
+              - Zoom scale is driven separately by GSAP scrub (see main.js).
+            -->
+            <!--
+              Outer nodes: data-speed (ScrollSmoother parallax).
+              Inner .layer__zoom: scrubbed scale + y (ScrollTrigger) — avoids transform fight.
+            -->
+            <div class="layer layer--bg" data-speed="0.5" aria-hidden="true">
+              <div class="layer__zoom layer__zoom--bg"></div>
+            </div>
+            <div class="layer layer--mid" data-speed="0.8" aria-hidden="true">
+              <div class="layer__zoom layer__zoom--mid"></div>
+            </div>
+            <div class="layer layer--fg" data-speed="1.2" aria-hidden="true">
+              <div class="layer__zoom layer__zoom--fg"></div>
+            </div>
+            <div class="layer layer--text" data-speed="1.6">
+              <div class="layer__zoom layer__zoom--text">
+                <h1 class="hero__title">Beyond</h1>
+                <p class="hero__subtitle">Scroll to zoom deeper</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="next">
+          <h2>Next section</h2>
+          <p>
+            The hero unpins after the scrub range. Continue scrolling for normal
+            content. Combine with real photography for production.
+          </p>
+        </section>
+      </div>
+    </div>
+
+    <!-- GSAP core -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+    <!--
+      ScrollSmoother is a GSAP Club plugin; use your licensed copy in production.
+      Public demos often load from CodePen asset mirror (same file GSAP uses in examples).
+    -->
+    <script src="https://assets.codepen.io/16327/ScrollSmoother.min.js"></script>
+    <script src="./main.js"></script>
+  </body>
+</html>

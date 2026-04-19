@@ -1,0 +1,106 @@
+@import 'tailwindcss';
+
+@layer utilities {
+  .font-heading {
+    font-family: var(--heading);
+  }
+}
+
+@layer base {
+  :root {
+    --text: #6b6375;
+    --text-h: #08060d;
+    --bg: #fff;
+    --border: #e5e4e7;
+    --code-bg: #f4f3ec;
+    --accent: #aa3bff;
+    --accent-bg: rgba(170, 59, 255, 0.1);
+    --accent-border: rgba(170, 59, 255, 0.5);
+    --social-bg: rgba(244, 243, 236, 0.5);
+    --shadow:
+      rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+
+    --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+    --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
+    --mono: ui-monospace, Consolas, monospace;
+
+    color-scheme: light dark;
+    font-family: var(--sans);
+    font-size: 18px;
+    line-height: 1.45;
+    letter-spacing: 0.18px;
+    color: var(--text);
+    background-color: var(--bg);
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (max-width: 1024px) {
+    :root {
+      font-size: 16px;
+    }
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --text: #9ca3af;
+      --text-h: #f3f4f6;
+      --bg: #16171d;
+      --border: #2e303a;
+      --code-bg: #1f2028;
+      --accent: #c084fc;
+      --accent-bg: rgba(192, 132, 252, 0.15);
+      --accent-border: rgba(192, 132, 252, 0.5);
+      --social-bg: rgba(47, 48, 58, 0.5);
+      --shadow:
+        rgba(0, 0, 0, 0.4) 0 10px 15px -3px,
+        rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+    }
+
+    #social .button-icon {
+      filter: invert(1) brightness(2);
+    }
+  }
+
+  body {
+    @apply m-0;
+  }
+
+  #root {
+    @apply box-border flex min-h-svh w-full flex-col;
+  }
+
+  h1,
+  h2 {
+    font-family: var(--heading);
+    @apply font-medium text-[color:var(--text-h)];
+  }
+
+  h1 {
+    @apply my-8 text-[56px] tracking-[-1.68px] max-lg:my-5 max-lg:text-[36px];
+  }
+
+  h2 {
+    @apply mb-2 text-2xl leading-[118%] tracking-[-0.24px] max-lg:text-xl;
+  }
+
+  p {
+    @apply m-0;
+  }
+
+  code,
+  .counter {
+    font-family: var(--mono);
+    @apply inline-flex text-[color:var(--text-h)];
+  }
+
+  code {
+    @apply rounded bg-[color:var(--code-bg)] px-2 py-1 text-[15px] leading-[135%];
+  }
+
+  .counter {
+    @apply mb-6 rounded-[5px] border-2 border-transparent bg-[color:var(--accent-bg)] px-2.5 py-[5px] text-base text-[color:var(--accent)] transition-[border-color] duration-300 hover:border-[color:var(--accent-border)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--accent)];
+  }
+}
