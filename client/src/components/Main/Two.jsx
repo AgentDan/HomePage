@@ -1,7 +1,7 @@
 import React, { useLayoutEffect, useRef } from 'react';
 import {useFrame} from "@react-three/fiber";
 import gsap from "gsap";
-import { useGLTF, useScroll, PerspectiveCamera } from '@react-three/drei'
+import { useGLTF, useScroll, PerspectiveCamera, Edges } from '@react-three/drei'
 
 const Two = () => {
     const tl = useRef()
@@ -14,7 +14,7 @@ const Two = () => {
     const benchRef=useRef()
 
     const scroll = useScroll()
-    const { nodes, materials } = useGLTF('/assets/models/yacht.glb')
+    const { nodes, materials } = useGLTF('/assets/models/yachtTwo.glb')
 
     useFrame(() => {
         tl.current.seek(scroll.offset * tl.current.duration())
@@ -176,19 +176,48 @@ const Two = () => {
                     />
                 </group>
 
-
                 <group ref={vizorRefSketch}>
-                    <points>
-                        <bufferGeometry {...nodes.vizorSketch.geometry} />
-                        <pointsMaterial
-                            transparent
-                            color="#41424C"
-                            size={0.001}
-                            sizeAttenuation={true}
-                            depthWrite={false}
-                            opacity={0.008}
-                        />
-                    </points>
+                    
+                <mesh>
+                <bufferGeometry {...nodes.boat_2.geometry} />
+                <meshBasicMaterial
+                    transparent
+                    opacity={0}
+                    renderOrder={1}
+                  />
+                  <Edges color="black" threshold={13} scale={1.01} opacity={0.2}/>
+                </mesh>
+                
+                <mesh>
+                <bufferGeometry {...nodes.vizor_1.geometry} />
+                <meshBasicMaterial
+                    transparent
+                    opacity={0}
+                    renderOrder={1}
+                  />
+                  <Edges color="black" threshold={13} scale={1.01} opacity={0.2}/>
+                </mesh>
+                
+                <mesh>
+                <bufferGeometry {...nodes.vizor_2.geometry} />
+                <meshBasicMaterial
+                    transparent
+                    opacity={0}
+                    renderOrder={1}
+                  />
+                  <Edges color="black" threshold={13} scale={1.01} opacity={0.2}/>
+                </mesh>
+                
+                <mesh>
+                <bufferGeometry {...nodes.panel_1.geometry} />
+                <meshBasicMaterial
+                    transparent
+                    opacity={0}
+                    renderOrder={1}
+                  />
+                  <Edges color="black" threshold={15} scale={1.01} opacity={0.2}/>
+                </mesh>
+                
                 </group>
 
             </group>
