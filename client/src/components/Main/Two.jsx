@@ -19,7 +19,6 @@ const Two = () => {
 
     const scroll = useScroll()
     const { nodes, materials } = useGLTF('/assets/models/yachtTwo.glb')
-    console.log(nodes);
 
     useFrame(() => {
         if (!tl.current) return;
