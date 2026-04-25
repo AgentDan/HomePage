@@ -7,8 +7,8 @@ import Bubble from "./Bubble.jsx";
 const LayoutMain = () => {
     return (
         <div className="relative w-screen h-screen">
-            <Canvas style={{background: '#DFEFFF'}} shadows camera={{position: [0, 0, 0], fov: 50, far: 50000}}>
-                <ScrollControls pages={10} damping={0.2}>
+            <Canvas style={{background: '#f1e9db'}} shadows camera={{position: [0, 0, 0], fov: 50, far: 50000}}>
+                <ScrollControls pages={10} damping={0.08}>
                     <Overlay/>
                     <Bubble/>
                 </ScrollControls>
