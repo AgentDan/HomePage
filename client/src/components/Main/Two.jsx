@@ -1,5 +1,5 @@
 import React, { useLayoutEffect, useRef } from 'react';
-import {useFrame} from "@react-three/fiber";
+import { useFrame } from "@react-three/fiber";
 import gsap from "gsap";
 import { useGLTF, useScroll, PerspectiveCamera, Edges } from '@react-three/drei'
 
@@ -8,65 +8,66 @@ const Two = () => {
     const sceneRef = useRef()
     const cameraRef = useRef()
     const vizorRef = useRef()
-    const vizorRefSketch=useRef()
-    const boatRef=useRef()
-    const panelRef=useRef()
-    const benchRef=useRef()
+    const vizorRefSketch = useRef()
+    const boatRef = useRef()
+    const panelRef = useRef()
+    const benchRef = useRef()
+    const edgesRef = useRef()
 
     const scroll = useScroll()
     const { nodes, materials } = useGLTF('/assets/models/yachtTwo.glb')
+    console.log(nodes);
 
     useFrame(() => {
+        if (!tl.current) return;
         tl.current.seek(scroll.offset * tl.current.duration())
     })
 
     useLayoutEffect(() => {
-        tl.current = gsap.timeline({defaults: {duration: 2, ease: "power1.inOut"}});
+        tl.current = gsap.timeline({ defaults: { duration: 2, ease: "power1.inOut" } });
         tl.current
-            .to(sceneRef.current.rotation, {y: -Math.PI/4}, 1)
-            .to(sceneRef.current.position, {x: 0, y: 0, z: 0}, 1)
-            .to(sceneRef.current.position, {x: -3, y: 4, z: 35}, 3)
+            .to(sceneRef.current.rotation, { y: -Math.PI / 4 }, 1)
+            .to(sceneRef.current.position, { x: 0, y: 0, z: 0 }, 1)
+            .to(sceneRef.current.position, { x: -3, y: 4, z: 35 }, 3)
 
-            .to(panelRef.current.children[0].material, {opacity: 1}, 3)
-            .to(panelRef.current.children[1].material, {opacity: 1}, 3)
-            .to(panelRef.current.children[2].material, {opacity: 1}, 3)
-            .to(panelRef.current.children[3].material, {opacity: 1}, 3)
-            .to(panelRef.current.children[4].material, {opacity: 1}, 3)
+            .to(panelRef.current.children[0].material, { opacity: 1 }, 3)
+            .to(panelRef.current.children[1].material, { opacity: 1 }, 3)
+            .to(panelRef.current.children[2].material, { opacity: 1 }, 3)
+            .to(panelRef.current.children[3].material, { opacity: 1 }, 3)
+            .to(panelRef.current.children[4].material, { opacity: 1 }, 3)
 
-            .to(panelRef.current.children[0].material, {opacity: 0}, 6)
-            .to(panelRef.current.children[1].material, {opacity: 0}, 6)
-            .to(panelRef.current.children[2].material, {opacity: 0}, 6)
-            .to(panelRef.current.children[3].material, {opacity: 0}, 6)
-            .to(panelRef.current.children[4].material, {opacity: 0}, 6)
+            .to(panelRef.current.children[0].material, { opacity: 0 }, 6)
+            .to(panelRef.current.children[1].material, { opacity: 0 }, 6)
+            .to(panelRef.current.children[2].material, { opacity: 0 }, 6)
+            .to(panelRef.current.children[3].material, { opacity: 0 }, 6)
+            .to(panelRef.current.children[4].material, { opacity: 0 }, 6)
 
-            .to(vizorRef.current.children[0].material, {opacity: 1}, 8)
-            .to(vizorRef.current.children[1].material, {opacity: 1}, 8)
-            .to(sceneRef.current.position, {x: 0, y: -1, z: 20}, 8)
-            .to(sceneRef.current.rotation, {y: -Math.PI/2}, 8)
+            .to(vizorRef.current.children[0].material, { opacity: 1 }, 8)
+            .to(vizorRef.current.children[1].material, { opacity: 1 }, 8)
+            .to(sceneRef.current.position, { x: 0, y: -1, z: 20 }, 8)
+            .to(sceneRef.current.rotation, { y: -Math.PI / 2 }, 8)
 
-            .to(vizorRef.current.children[0].material, {opacity: 0}, 11)
-            .to(vizorRef.current.children[1].material, {opacity: 0}, 11)
-            .to(benchRef.current.children[0].material, {opacity: 1}, 11)
-            .to(benchRef.current.children[1].material, {opacity: 1}, 11)
-            .to(sceneRef.current.position, {x: -3, y: 6, z: 20}, 11)
-            .to(sceneRef.current.rotation, {y: Math.PI/12}, 11)
+            .to(vizorRef.current.children[0].material, { opacity: 0 }, 11)
+            .to(vizorRef.current.children[1].material, { opacity: 0 }, 11)
+            .to(benchRef.current.children[0].material, { opacity: 1 }, 11)
+            .to(benchRef.current.children[1].material, { opacity: 1 }, 11)
+            .to(sceneRef.current.position, { x: -3, y: 6, z: 20 }, 11)
+            .to(sceneRef.current.rotation, { y: Math.PI / 12 }, 11)
 
-            .to(vizorRef.current.children[0].material, {opacity: 1}, 14)
-            .to(vizorRef.current.children[1].material, {opacity: 1}, 14)
-            .to(boatRef.current.children[0].material, {opacity: 1}, 14)
-            .to(boatRef.current.children[1].material, {opacity: 1}, 14)
-            .to(boatRef.current.children[2].material, {opacity: 1}, 14)
-            .to(boatRef.current.children[3].material, {opacity: 1}, 14)
-            .to(panelRef.current.children[0].material, {opacity: 1}, 14)
-            .to(panelRef.current.children[1].material, {opacity: 1}, 14)
-            .to(panelRef.current.children[2].material, {opacity: 1}, 14)
-            .to(panelRef.current.children[3].material, {opacity: 1}, 14)
-            .to(panelRef.current.children[4].material, {opacity: 1}, 14)
-            .to(vizorRefSketch.current.children[0].material, {opacity: 0}, 14)
-            .to(sceneRef.current.position, {x: -4, y: -2, z: 10}, 14)
-            .to(sceneRef.current.rotation, {y: -Math.PI*0.7}, 14)
+            .to(edgesRef.current.children[0], { visible: false }, 13.8)
 
-            .to(sceneRef.current.position, {x: -4, y: 5, z: 10}, 22)
+            .to(vizorRef.current.children[0].material, { opacity: 1 }, 14)
+            .to(vizorRef.current.children[1].material, { opacity: 1 }, 14)
+            .to(boatRef.current.children[0].material, { opacity: 1 }, 14)
+            .to(boatRef.current.children[1].material, { opacity: 1 }, 14)
+            .to(boatRef.current.children[2].material, { opacity: 1 }, 14)
+            .to(boatRef.current.children[3].material, { opacity: 1 }, 14)
+            .to(sceneRef.current.position, { x: -4, y: -2, z: 10 }, 14)
+            .to(sceneRef.current.rotation, { y: -Math.PI * 0.7 }, 14)
+            
+            .to(edgesRef.current.children[0].material, { opacity: 0 }, 14)
+            
+            .to(sceneRef.current.position, { x: -4, y: 5, z: 10 }, 22)
 
         return () => {
             tl.current?.kill();
@@ -176,48 +177,18 @@ const Two = () => {
                     />
                 </group>
 
-                <group ref={vizorRefSketch}>
-                    
-                <mesh>
-                <bufferGeometry {...nodes.boat_2.geometry} />
-                <meshBasicMaterial
-                    transparent
-                    opacity={0}
-                    renderOrder={1}
-                  />
-                  <Edges color="black" threshold={13} scale={1.01} opacity={0.2}/>
-                </mesh>
-                
-                <mesh>
-                <bufferGeometry {...nodes.vizor_1.geometry} />
-                <meshBasicMaterial
-                    transparent
-                    opacity={0}
-                    renderOrder={1}
-                  />
-                  <Edges color="black" threshold={13} scale={1.01} opacity={0.2}/>
-                </mesh>
-                
-                <mesh>
-                <bufferGeometry {...nodes.vizor_2.geometry} />
-                <meshBasicMaterial
-                    transparent
-                    opacity={0}
-                    renderOrder={1}
-                  />
-                  <Edges color="black" threshold={13} scale={1.01} opacity={0.2}/>
-                </mesh>
-                
-                <mesh>
-                <bufferGeometry {...nodes.panel_1.geometry} />
-                <meshBasicMaterial
-                    transparent
-                    opacity={0}
-                    renderOrder={1}
-                  />
-                  <Edges color="black" threshold={15} scale={1.01} opacity={0.2}/>
-                </mesh>
-                
+                {/* <group >
+                    <mesh ref={edgesRef} opacity={0} transparent geometry={nodes.vizorSketch.geometry}>
+                        <meshBasicMaterial transparent opacity={1} />
+                        <Edges transparent color="black" threshold={73} />
+                    </mesh>
+                </group> */}
+
+                <group >
+                    <mesh ref={edgesRef} opacity={0} transparent geometry={nodes.boat_2.geometry}>
+                        <meshBasicMaterial transparent opacity={0} />
+                        <Edges transparent color="black" threshold={13} />
+                    </mesh>
                 </group>
 
             </group>
