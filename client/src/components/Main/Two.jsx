@@ -16,6 +16,7 @@ const Two = () => {
     const panelRef = useRef()
     const benchRef = useRef()
     const panelEdgesRef = useRef()
+    const cubeRef = useRef()
 
     const scroll = useScroll()
     const { nodes, materials } = useGLTF('/assets/models/yachtTwo.glb')
@@ -31,6 +32,9 @@ const Two = () => {
             .to(sceneRef.current.rotation, { y: -Math.PI / 4 }, 1)
             .to(sceneRef.current.position, { x: 0, y: 0, z: 0 }, 1)
             .to(sceneRef.current.position, { x: -3, y: 4, z: 35 }, 3)
+
+            // .to(cubeRef.current.children[0].material, { opacity: 1 }, 2)
+            // .to(cubeRef.current.children[1].material, { opacity: 1 }, 2)
 
             .to(panelRef.current.children[0].material, { opacity: 1 }, 3)
             .to(panelRef.current.children[1].material, { opacity: 1 }, 3)
@@ -95,79 +99,22 @@ const Two = () => {
             />
 
             <group ref={sceneRef}>
-                <group ref={vizorRef}>
+
+                <group ref={cubeRef}>
                     <mesh
-                        geometry={nodes.vizor_1.geometry}
-                        material={materials.vizorWhite}
+                        geometry={nodes.cube_1.geometry}
+                        material={materials.cubewhite}
                         material-opacity={0}
                         material-transparent={true}
-                        material-depthWrite={false}
-                        material-depthTest={true}
                     />
                     <mesh
-                        geometry={nodes.vizor_2.geometry}
-                        material={materials.vizorChrome}
+                        geometry={nodes.cube_2.geometry}
+                        material={materials.cubeBlack}
                         material-opacity={0}
                         material-transparent={true}
-                        material-depthWrite={false}
-                        material-depthTest={true}
                     />
                 </group>
-
-                <group ref={benchRef}>
-                    <mesh
-                        geometry={nodes.bench_1.geometry}
-                        material={materials.benchWhite}
-                        material-opacity={0}
-                        material-transparent={true}
-                        material-depthWrite={false}
-                        material-depthTest={true}
-                    />
-                    <mesh
-                        geometry={nodes.bench_2.geometry}
-                        material={materials.benchChrome}
-                        material-opacity={0}
-                        material-transparent={true}
-                        material-depthWrite={false}
-                        material-depthTest={true}
-                    />
-                </group>
-
-                <group ref={boatRef}>
-                    <mesh
-                        geometry={nodes.boat_1.geometry}
-                        material={materials.boatChrome}
-                        material-opacity={0}
-                        material-transparent={true}
-                        material-depthWrite={false}
-                        material-depthTest={true}
-                    />
-                    <mesh
-                        geometry={nodes.boat_2.geometry}
-                        material={materials.boatWhite}
-                        material-opacity={0}
-                        material-transparent={true}
-                        material-depthWrite={false}
-                        material-depthTest={true}
-                    />
-                    <mesh
-                        geometry={nodes.boat_3.geometry}
-                        material={materials.tik}
-                        material-opacity={0}
-                        material-transparent={true}
-                        material-depthWrite={false}
-                        material-depthTest={true}
-                    />
-                    <mesh
-                        geometry={nodes.boat_4.geometry}
-                        material={materials.podushka}
-                        material-opacity={0}
-                        material-transparent={true}
-                        material-depthWrite={false}
-                        material-depthTest={true}
-                    />
-                </group>
-
+                
                 <group ref={panelRef}>
                     <mesh
                         geometry={nodes.panel_1.geometry}
@@ -200,6 +147,64 @@ const Two = () => {
                         material-transparent={true}
                     />
                 </group>
+
+                <group ref={vizorRef}>
+                    <mesh
+                        geometry={nodes.vizor_1.geometry}
+                        material={materials.vizorWhite}
+                        material-opacity={0}
+                        material-transparent={true}
+                    />
+                    <mesh
+                        geometry={nodes.vizor_2.geometry}
+                        material={materials.vizorChrome}
+                        material-opacity={0}
+                        material-transparent={true}
+                    />
+                </group>
+
+                <group ref={benchRef}>
+                    <mesh
+                        geometry={nodes.bench_1.geometry}
+                        material={materials.benchWhite}
+                        material-opacity={0}
+                        material-transparent={true}
+                    />
+                    <mesh
+                        geometry={nodes.bench_2.geometry}
+                        material={materials.benchChrome}
+                        material-opacity={0}
+                        material-transparent={true}
+                    />
+                </group>
+
+                <group ref={boatRef}>
+                    <mesh
+                        geometry={nodes.boat_1.geometry}
+                        material={materials.boatChrome}
+                        material-opacity={0}
+                        material-transparent={true}
+                    />
+                    <mesh
+                        geometry={nodes.boat_2.geometry}
+                        material={materials.boatWhite}
+                        material-opacity={0}
+                        material-transparent={true}
+                    />
+                    <mesh
+                        geometry={nodes.boat_3.geometry}
+                        material={materials.tik}
+                        material-opacity={0}
+                        material-transparent={true}
+                    />
+                    <mesh
+                        geometry={nodes.boat_4.geometry}
+                        material={materials.podushka}
+                        material-opacity={0}
+                        material-transparent={true}
+                    />
+                </group>
+
 
                 {/* <group >
                     <mesh ref={edgesRef} opacity={0} transparent geometry={nodes.vizorSketch.geometry}>
@@ -243,6 +248,17 @@ const Two = () => {
                 
                 <lineSegments ref={panelEdgesRef}>
                     <edgesGeometry args={[nodes.panel_1.geometry, 4]} />
+                    <lineBasicMaterial
+                        color="#4a4844"
+                        transparent
+                        opacity={0.3}
+                        depthWrite={true}
+                        blending={THREE.NormalBlending}
+                    />
+                </lineSegments>
+
+                <lineSegments ref={cubeRef}>
+                    <edgesGeometry args={[nodes.cube_1.geometry, 4]} />
                     <lineBasicMaterial
                         color="#4a4844"
                         transparent
